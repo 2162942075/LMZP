@@ -1,0 +1,16 @@
+{
+  "name": "playlist",
+  "description": "Load a host-provided playlist and advance to the next item.",
+  "steps": [
+    {
+      "action": "setPlaylist",
+      "items": [
+        { "contentId": "sample-one", "source": "sampleOne" },
+        { "contentId": "sample-two", "source": "sampleTwo" }
+      ]
+    },
+    "prepare",
+    "next",
+    "assertState:ready"
+  ]
+}

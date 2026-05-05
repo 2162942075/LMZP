@@ -1,0 +1,15 @@
+{
+  "name": "lmz-player-sdk",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Embeddable cross-platform video playback SDK core prototype.",
+  "scripts": {
+    "test": "node --test \"sdk/core/test/**/*.test.js\"",
+    "test:scenario": "node sdk/core/testkit/run-scenario-cli.js --scenario sdk/core/scenarios/basic-playback.json --sources sdk/core/fixtures/sources.json",
+    "dev:web": "node scripts/static-server.js . 4173"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

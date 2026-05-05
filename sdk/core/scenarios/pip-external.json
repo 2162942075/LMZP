@@ -1,0 +1,15 @@
+{
+  "name": "pip and external playback",
+  "description": "Verify PiP and external playback events at SDK-core level.",
+  "steps": [
+    "enterPictureInPicture",
+    "assertEvent:picture_in_picture_changed",
+    "exitPictureInPicture",
+    {
+      "action": "startExternalPlayback",
+      "target": { "type": "cast", "deviceName": "Validation Device" }
+    },
+    "assertEvent:external_playback_changed",
+    "stopExternalPlayback"
+  ]
+}

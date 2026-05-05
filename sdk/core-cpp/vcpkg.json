@@ -1,0 +1,8 @@
+{
+  "name": "lmz-core-cpp",
+  "version-string": "0.0.1",
+  "description": "LMZ Player SDK native core",
+  "dependencies": [
+    "gtest"
+  ]
+}

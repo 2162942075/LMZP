@@ -1,0 +1,45 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LMZ_CORE_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "ci",
+      "inherits": "base",
+      "displayName": "CI build (Ninja + vcpkg)"
+    },
+    {
+      "name": "dev-debug",
+      "inherits": "base",
+      "displayName": "Local Debug (Ninja + vcpkg)"
+    },
+    {
+      "name": "dev-release",
+      "inherits": "base",
+      "displayName": "Local Release (Ninja + vcpkg)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "ci",          "configurePreset": "ci" },
+    { "name": "dev-debug",   "configurePreset": "dev-debug" },
+    { "name": "dev-release", "configurePreset": "dev-release" }
+  ],
+  "testPresets": [
+    { "name": "ci",          "configurePreset": "ci",          "output": { "outputOnFailure": true } },
+    { "name": "dev-debug",   "configurePreset": "dev-debug",   "output": { "outputOnFailure": true } },
+    { "name": "dev-release", "configurePreset": "dev-release", "output": { "outputOnFailure": true } }
+  ]
+}

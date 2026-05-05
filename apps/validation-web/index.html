@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LMZ 播放器 Web 验证</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #111;
+        color: #f5f5f5;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+      }
+
+      button {
+        min-height: 40px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 8px;
+        background: #0071e3;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      input,
+      select {
+        flex: 1 1 420px;
+        min-height: 40px;
+        border: 1px solid #444;
+        border-radius: 8px;
+        padding: 0 12px;
+        background: #1d1d1f;
+        color: #fff;
+      }
+
+      pre {
+        min-height: 160px;
+        overflow: auto;
+        padding: 12px;
+        border-radius: 8px;
+        background: #1d1d1f;
+        color: #d6d6d6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>LMZ 播放器 Web 验证</h1>
+      <video id="video" controls playsinline></video>
+      <p id="diagnostics"></p>
+      <div class="controls">
+        <input id="source" value="https://www.w3schools.com/html/mov_bbb.mp4" title="远程视频地址">
+        <input id="sourceFile" type="file" accept="video/*" title="选择本地视频文件">
+        <input id="subtitle" value="" placeholder="可选：远程字幕 URL" title="远程字幕地址">
+        <input id="subtitleFile" type="file" multiple accept=".vtt,.srt,text/vtt,application/x-subrip">
+        <select id="subtitleEncoding">
+          <option value="utf-8">UTF-8</option>
+          <option value="gbk">GBK</option>
+          <option value="big5">Big5</option>
+          <option value="shift_jis">Shift_JIS</option>
+        </select>
+        <select id="subtitleTrack">
+          <option value="s-off">字幕：关闭</option>
+        </select>
+        <select id="audioTrack">
+          <option value="">音轨：自动</option>
+        </select>
+        <select id="videoTrack">
+          <option value="">视频轨道：自动</option>
+        </select>
+        <select id="subtitleFormat">
+          <option value="vtt">WebVTT</option>
+          <option value="srt">SRT</option>
+        </select>
+        <select id="sourceType">
+          <option value="remote_url">远程 MP4/WebM 地址</option>
+          <option value="adaptive_stream">自适应流 HLS/DASH 地址</option>
+        </select>
+        <button id="load">加载视频</button>
+        <button id="loadLocal">加载本地视频</button>
+        <button id="retry">重试</button>
+        <button id="play">播放</button>
+        <button id="pause">暂停</button>
+        <button id="seek">快进 5 秒</button>
+        <button id="clearProgress">清空进度</button>
+        <input id="subtitleDelay" value="500" placeholder="字幕延迟，毫秒">
+        <button id="applySubtitleDelay">应用字幕延迟</button>
+        <input id="subtitleFontSize" value="24px" placeholder="字幕字号">
+        <input id="subtitleColor" value="#ffffff" placeholder="字幕颜色">
+        <input id="subtitlePosition" value="50" placeholder="字幕水平位置 %">
+        <input id="subtitleLine" value="90" placeholder="字幕垂直位置 %">
+        <input id="subtitleSize" value="90" placeholder="字幕宽度 %">
+        <select id="subtitleAlign">
+          <option value="center">字幕居中</option>
+          <option value="start">字幕靠起始侧</option>
+          <option value="end">字幕靠结束侧</option>
+          <option value="left">字幕靠左</option>
+          <option value="right">字幕靠右</option>
+        </select>
+        <button id="applySubtitleStyle">应用字幕样式</button>
+        <button id="applySubtitleTrack">切换字幕</button>
+        <button id="applyAudioTrack">切换音轨</button>
+        <button id="applyVideoTrack">切换视频轨道</button>
+        <button id="pip">画中画</button>
+      </div>
+      <pre id="log"></pre>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

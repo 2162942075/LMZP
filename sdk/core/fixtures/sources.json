@@ -1,0 +1,17 @@
+{
+  "sample": {
+    "type": "remote_url",
+    "url": "https://example.test/sample.mp4",
+    "cacheKey": "sample"
+  },
+  "sampleOne": {
+    "type": "remote_url",
+    "url": "https://example.test/sample-one.mp4",
+    "cacheKey": "sample-one"
+  },
+  "sampleTwo": {
+    "type": "remote_url",
+    "url": "https://example.test/sample-two.mp4",
+    "cacheKey": "sample-two"
+  }
+}

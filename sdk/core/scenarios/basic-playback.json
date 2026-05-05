@@ -1,0 +1,16 @@
+{
+  "name": "basic playback",
+  "description": "Prepare, play, seek, pause and verify core playback events.",
+  "steps": [
+    { "action": "setSource", "source": "sample" },
+    "prepare",
+    "play",
+    "assertState:playing",
+    "seek:30000",
+    "assertPosition:30000",
+    "pause",
+    "assertState:paused",
+    "assertEvent:first_frame_rendered",
+    "assertEvent:seek_completed"
+  ]
+}
