@@ -27,7 +27,12 @@ add_library(lmz_core STATIC
     src/error.cpp
     src/player_event.cpp
     src/state_machine.cpp
-    src/fake_engine.cpp)
+    src/fake_engine.cpp
+    src/lmz_player.cpp
+    src/source.cpp
+    src/source_resolver.cpp
+    src/capability_registry.cpp
+    src/engine_selector.cpp)
 
 target_include_directories(lmz_core
     PUBLIC

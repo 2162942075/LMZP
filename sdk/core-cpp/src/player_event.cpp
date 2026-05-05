@@ -6,7 +6,9 @@ namespace {
 
 struct EventTypeNameVisitor {
     std::string_view operator()(const events::StateChanged&) const noexcept { return "state_changed"; }
+    std::string_view operator()(const events::SourceSet&) const noexcept { return "source_set"; }
     std::string_view operator()(const events::SourceResolved&) const noexcept { return "source_resolved"; }
+    std::string_view operator()(const events::EngineFallback&) const noexcept { return "engine_fallback"; }
     std::string_view operator()(const events::Prepared&) const noexcept { return "prepared"; }
     std::string_view operator()(const events::TracksChanged&) const noexcept { return "tracks_changed"; }
     std::string_view operator()(const events::FirstFrameRendered&) const noexcept { return "first_frame_rendered"; }

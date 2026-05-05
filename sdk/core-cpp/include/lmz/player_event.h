@@ -117,11 +117,25 @@ struct ErrorEvent {
     friend bool operator==(const ErrorEvent&, const ErrorEvent&) = default;
 };
 
+struct SourceSet {
+    std::string source_type;
+    std::optional<std::string> content_id;
+    friend bool operator==(const SourceSet&, const SourceSet&) = default;
+};
+
+struct EngineFallback {
+    std::string from_engine;
+    MediaError error;
+    friend bool operator==(const EngineFallback&, const EngineFallback&) = default;
+};
+
 }
 
 using PlayerEvent = std::variant<
     events::StateChanged,
+    events::SourceSet,
     events::SourceResolved,
+    events::EngineFallback,
     events::Prepared,
     events::TracksChanged,
     events::FirstFrameRendered,
