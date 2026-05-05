@@ -2,6 +2,7 @@
   "name": "lmz-core-cpp",
   "version-string": "0.0.1",
   "description": "LMZ Player SDK native core",
+  "builtin-baseline": "12dcccadfe573d0eaa6c67a968413ded7805d256",
   "dependencies": [
     "gtest"
   ]
