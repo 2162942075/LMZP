@@ -42,6 +42,9 @@ TEST(PlayerStateTest, AllowedTransitionsMirrorJsContract) {
     EXPECT_TRUE(lmz::can_transition(lmz::PlayerState::kPlaying, lmz::PlayerState::kEnded));
     EXPECT_TRUE(lmz::can_transition(lmz::PlayerState::kFailed, lmz::PlayerState::kIdle));
     EXPECT_TRUE(lmz::can_transition(lmz::PlayerState::kPaused, lmz::PlayerState::kPaused));
+    EXPECT_TRUE(lmz::can_transition(lmz::PlayerState::kPlaying, lmz::PlayerState::kReady));
+    EXPECT_TRUE(lmz::can_transition(lmz::PlayerState::kPaused, lmz::PlayerState::kReady));
+    EXPECT_TRUE(lmz::can_transition(lmz::PlayerState::kBuffering, lmz::PlayerState::kReady));
 }
 
 TEST(PlayerStateTest, RejectsForbiddenTransitions) {

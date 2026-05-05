@@ -31,7 +31,7 @@ struct Transition {
     PlayerState to;
 };
 
-constexpr std::array<Transition, 47> kAllowedTransitions = {{
+constexpr std::array<Transition, 50> kAllowedTransitions = {{
     {PlayerState::kIdle, PlayerState::kResolvingSource},
     {PlayerState::kIdle, PlayerState::kPreparing},
     {PlayerState::kIdle, PlayerState::kReleased},
@@ -54,6 +54,7 @@ constexpr std::array<Transition, 47> kAllowedTransitions = {{
     {PlayerState::kReady, PlayerState::kFailed},
 
     {PlayerState::kPlaying, PlayerState::kIdle},
+    {PlayerState::kPlaying, PlayerState::kReady},
     {PlayerState::kPlaying, PlayerState::kPaused},
     {PlayerState::kPlaying, PlayerState::kBuffering},
     {PlayerState::kPlaying, PlayerState::kSeeking},
@@ -62,11 +63,13 @@ constexpr std::array<Transition, 47> kAllowedTransitions = {{
     {PlayerState::kPlaying, PlayerState::kFailed},
 
     {PlayerState::kPaused, PlayerState::kIdle},
+    {PlayerState::kPaused, PlayerState::kReady},
     {PlayerState::kPaused, PlayerState::kPlaying},
     {PlayerState::kPaused, PlayerState::kSeeking},
     {PlayerState::kPaused, PlayerState::kReleased},
     {PlayerState::kPaused, PlayerState::kFailed},
 
+    {PlayerState::kBuffering, PlayerState::kReady},
     {PlayerState::kBuffering, PlayerState::kPlaying},
     {PlayerState::kBuffering, PlayerState::kPaused},
     {PlayerState::kBuffering, PlayerState::kSeeking},
